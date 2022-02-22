@@ -6,7 +6,7 @@
 %define kernel_ver	3.10.0-1160.42.2.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		2
+%define rpm_rel		3
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -19,6 +19,21 @@ Source101: CVE-2021-37576.patch
 #
 # https://bugzilla.redhat.com/1981703
 Source102: CVE-2020-36385.patch
+#
+# https://bugzilla.redhat.com/2034878
+Source103: CVE-2021-4155.patch
+#
+# https://bugzilla.redhat.com/2031986
+Source104: CVE-2021-0920.patch
+#
+# https://bugzilla.redhat.com/2042766
+Source105: CVE-2020-0466.patch
+#
+# https://bugzilla.redhat.com/2044373
+Source106: CVE-2022-0330.patch
+#
+# https://bugzilla.redhat.com/2047616
+Source107: CVE-2022-22942.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -151,6 +166,13 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Fri Feb 11 2022 Joe Lawrence <joe.lawrence@redhat.com> [1-3.el7]
+- kernel: failing usercopy allows for use-after-free exploitation [2047616] {CVE-2022-22942}
+- kernel: possible privileges escalation due to missing TLB flush [2044373] {CVE-2022-0330}
+- kernel: use after free in eventpoll.c may lead to escalation of privilege [2042766] {CVE-2020-0466}
+- kernel: Use After Free in unix_gc() which could result in a local privilege escalation [2031986] {CVE-2021-0920}
+- kernel: xfs: raw block device data leak in XFS_IOC_ALLOCSP IOCTL [2034878] {CVE-2021-4155}
+
 * Fri Nov 12 2021 Joe Lawrence <joe.lawrence@redhat.com> [1-2.el7]
 - kernel: use-after-free in drivers/infiniband/core/ucma.c ctx use-after-free [1981703] {CVE-2020-36385}
 
